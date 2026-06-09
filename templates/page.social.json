@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "social_hero": {
+      "type": "custom-warm-hero",
+      "settings": {
+        "height": "medium",
+        "text_alignment": "center",
+        "overlay_opacity": 35,
+        "eyebrow": "Willkommen!",
+        "heading": "Von Instagram gesehen?",
+        "subheading": "Schön, dass du da bist. Entdecke unsere Lieblingsprodukte – und hilf mit jedem Einkauf den Tieren.",
+        "button_label_1": "Geschenke entdecken",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "",
+        "button_link_2": "",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 12
+      }
+    },
+    "social_products": {
+      "type": "custom-social-products",
+      "settings": {
+        "eyebrow": "Unsere Empfehlungen",
+        "heading": "Das zeigen wir gerade auf Social Media",
+        "text": "Eine kleine, handverlesene Auswahl – in Ruhe zum Stöbern.",
+        "collection": "social-lieblinge",
+        "products_to_show": 8,
+        "columns_desktop": "4",
+        "button_label": "Alle Geschenkideen ansehen",
+        "button_link": "shopify://collections/all",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "impact_banner": {
+      "type": "custom-impact-banner",
+      "settings": {
+        "image_position": "right",
+        "eyebrow": "Dein Einkauf hilft",
+        "heading": "Schöne Geschenke, die wirklich etwas bewegen",
+        "text": "<p>Mit jedem Geschenk unterstützt du die Tiere und Herzensprojekte rund um Ferdinand the Staff e.V.</p>",
+        "button_label": "Mehr über unser Projekt",
+        "button_link": "",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "social_hero",
+    "main",
+    "social_products",
+    "impact_banner"
+  ]
+}

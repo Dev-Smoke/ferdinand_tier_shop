@@ -1,0 +1,27 @@
+{% doc %}
+  Renders optional Ferdinand brand badges on a product card, based on
+  product metafields. Renders nothing if the metafields are absent, so it is
+  safe to call for every product.
+
+  @param {object} card_product - The product object for the card.
+
+  @example
+  {% render 'ft-card-badges', card_product: card_product %}
+{% enddoc %}
+
+{%- if card_product and card_product != empty -%}
+  {%- liquid
+    assign is_gift = card_product.metafields.custom.geschenkidee
+    assign has_impact = card_product.metafields.custom.impact_hinweis
+  -%}
+  {%- if is_gift == true or has_impact != blank -%}
+    <div class="ft-card-badges">
+      {%- if is_gift == true -%}
+        <span class="ft-badge">{{ 'products.product.ft_gift_idea' | t }}</span>
+      {%- endif -%}
+      {%- if has_impact != blank -%}
+        <span class="ft-badge ft-badge--sage">{{ 'products.product.ft_helps_animals' | t }}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

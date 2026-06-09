@@ -548,6 +548,7 @@
             </div>
           {% endif %}
         {% endif %}
+        {% render 'ft-card-badges', card_product: card_product %}
         <div class="card__badge {{ settings.badge_position }}">
           {%- if card_product.available == false -%}
             <span

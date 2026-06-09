@@ -109,6 +109,8 @@
       "add_to_cart": "In den Warenkorb legen",
       "description": "Beschreibung",
       "on_sale": "Sale",
+      "ft_gift_idea": "Geschenkidee",
+      "ft_helps_animals": "Hilft Tieren",
       "quantity": {
         "label": "Anzahl",
         "input_label": "Anzahl von {{ product }}",

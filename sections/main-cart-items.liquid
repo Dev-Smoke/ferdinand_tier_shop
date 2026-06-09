@@ -34,6 +34,13 @@
       </a>
     </div>
 
+    {%- if cart != empty and section.settings.mission_note != blank -%}
+      <p class="ft-cart-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg>
+        <span>{{ section.settings.mission_note | escape }}</span>
+      </p>
+    {%- endif -%}
+
     <div class="cart__warnings">
       <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
       <a href="{{ routes.all_products_collection_url }}" class="button">
@@ -466,6 +473,13 @@
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "mission_note",
+      "label": "Mission-Hinweis (Warenkorb)",
+      "info": "Leer lassen, um den Hinweis auszublenden.",
+      "default": "Danke, dass du mit deinem Einkauf hilfst."
     },
     {
       "type": "header",

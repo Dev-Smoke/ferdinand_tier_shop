@@ -1,0 +1,168 @@
+{% comment %}
+  Ferdinand the Staff e.V. — Impact-/Mission-Bereich "Dein Einkauf hilft".
+  Ruhiger, warmer Banner mit optionalem Bild, Text und Button.
+{% endcomment %}
+
+<div class="ft-impact color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="ft-impact__wrap ft-impact--{{ section.settings.image_position }}">
+      {%- if section.settings.image != blank -%}
+        <div class="ft-impact__media">
+          {{
+            section.settings.image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              sizes: '(min-width: 990px) 40vw, 100vw',
+              widths: '400, 600, 800, 1200',
+              class: 'ft-impact__image'
+          }}
+        </div>
+      {%- endif -%}
+
+      <div class="ft-impact__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="ft-impact__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="ft-impact__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="ft-impact__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a
+            class="button button--primary ft-impact__button"
+            {% if section.settings.button_link != blank %}href="{{ section.settings.button_link }}"{% else %}href="#" role="link" aria-disabled="true"{% endif %}
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .ft-impact {
+    padding-block: 3.5rem;
+  }
+
+  .ft-impact__wrap {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+
+  .ft-impact__media {
+    border-radius: var(--ft-radius-lg, 22px);
+    overflow: hidden;
+  }
+
+  .ft-impact__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ft-impact__eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .ft-impact__heading {
+    margin: 0 0 1rem;
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  .ft-impact__text {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    max-width: 60ch;
+  }
+
+  .ft-impact__button {
+    margin-top: 1.75rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .ft-impact__wrap {
+      grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    }
+    .ft-impact--right .ft-impact__media {
+      order: 2;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Impact Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bild (optional)"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Bildposition (Desktop)",
+      "options": [
+        { "value": "left", "label": "Links" },
+        { "value": "right", "label": "Rechts" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Kleine Zeile darüber",
+      "default": "Dein Einkauf hilft"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Schöne Geschenke, die wirklich etwas bewegen"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Hinter Ferdinand the Staff e.V. stecken Menschen, die Tiere und Herzensprojekte unterstützen. Mit jedem Geschenk, das du hier kaufst, trägst du direkt dazu bei.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button — Text",
+      "default": "Mehr über unser Projekt"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button — Link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Impact Banner"
+    }
+  ]
+}
+{% endschema %}

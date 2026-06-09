@@ -118,6 +118,8 @@
       "inventory_out_of_stock_continue_selling": "In stock",
       "sku": "SKU",
       "on_sale": "Sale",
+      "ft_gift_idea": "Gift idea",
+      "ft_helps_animals": "Helps animals",
       "product_variants": "Product variants",
       "media": {
         "gallery_viewer": "Gallery Viewer",

@@ -1,0 +1,201 @@
+/*
+  Ferdinand the Staff e.V. — warme, ruhige, barrierearme Anpassungen.
+  Diese Datei ergänzt Dawn (base.css) und überschreibt nur gezielt.
+  Ziel: gute Lesbarkeit, große Klickflächen, sichtbare Fokuszustände,
+  weiche, einladende Formen. Keine Dawn-Funktionalität wird verändert.
+*/
+
+:root {
+  /* Markenfarben als Hilfsvariablen (für eigene Sections) */
+  --ft-cream: #fbf6ef;
+  --ft-sand: #f3e9db;
+  --ft-brown: #3f2d23;
+  --ft-terracotta: #a8512e;
+  --ft-terracotta-soft: #e7b68c;
+  --ft-sage: #6e7c4f;
+  --ft-radius-lg: 22px;
+  --ft-radius-md: 16px;
+}
+
+/* ----------------------------------------------------------------------
+   Lesbarkeit & ruhige Typografie
+---------------------------------------------------------------------- */
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.rte,
+.product__description,
+.card__information {
+  line-height: 1.65;
+}
+
+/* Etwas mehr Luft zwischen Buchstaben in Überschriften wirkt ruhiger */
+h1,
+h2,
+.h1,
+.h2 {
+  letter-spacing: -0.01em;
+}
+
+/* ----------------------------------------------------------------------
+   Buttons: große, klare Klickflächen (gut für ältere Nutzer:innen)
+---------------------------------------------------------------------- */
+.button,
+.shopify-payment-button__button--unbranded {
+  min-height: 52px;
+  padding-block: 1rem;
+  padding-inline: 2.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.button:not([disabled]):hover {
+  transform: translateY(-1px);
+}
+
+/* ----------------------------------------------------------------------
+   Sichtbare Fokuszustände (Tastatur & Screenreader)
+---------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+.button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgb(var(--color-foreground));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ----------------------------------------------------------------------
+   Produkt- und Collection-Karten: weicher, einladender
+---------------------------------------------------------------------- */
+.card-wrapper {
+  --ft-card-hover: 0 14px 30px rgba(63, 45, 35, 0.14);
+}
+
+.card--card,
+.card--standard .card__inner {
+  border-radius: var(--ft-radius-md);
+}
+
+.card__media,
+.card .media {
+  border-radius: var(--ft-radius-md);
+}
+
+.card-wrapper:hover .card--card,
+.card-wrapper:focus-within .card--card {
+  box-shadow: var(--ft-card-hover);
+}
+
+.card__heading,
+.card__information .card__heading a {
+  font-size: 1.08rem;
+}
+
+/* ----------------------------------------------------------------------
+   Collection-Seite: klare, gut lesbare Filter mit großen Klickflächen
+---------------------------------------------------------------------- */
+.facets__summary,
+.facets__label,
+.facet-checkbox {
+  font-size: 1rem;
+}
+
+.facets__summary {
+  padding-block: 0.5rem;
+}
+
+/* Checkbox-Reihen größer & angenehmer zu treffen */
+.facet-checkbox {
+  padding-block: 0.45rem;
+  line-height: 1.4;
+}
+
+.facet-checkbox > input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Aktive Filter sichtbar hervorheben */
+.active-facets__button-inner {
+  font-size: 0.95rem;
+}
+
+.active-facets .active-facets__button--light {
+  border-radius: 999px;
+}
+
+/* Sortier-Dropdown gut greifbar */
+.facets__form select,
+.facet-filters__field select {
+  min-height: 48px;
+}
+
+/* ----------------------------------------------------------------------
+   Sale-/Sold-out-Badges weicher
+---------------------------------------------------------------------- */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ----------------------------------------------------------------------
+   Optionales Marken-Badge auf Produktkarten ("Geschenkidee" / "Hilft Tieren")
+---------------------------------------------------------------------- */
+.ft-card-badges {
+  position: absolute;
+  top: 0.8rem;
+  inset-inline-start: 0.8rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.ft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  background-color: var(--ft-terracotta);
+  box-shadow: 0 2px 6px rgba(63, 45, 35, 0.18);
+}
+
+.ft-badge--sage {
+  background-color: var(--ft-sage);
+}
+
+/* ----------------------------------------------------------------------
+   Warenkorb: ruhiger Mission-Hinweis
+---------------------------------------------------------------------- */
+.ft-cart-note {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--ft-radius-md);
+  background-color: var(--ft-sand);
+  color: var(--ft-brown);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.ft-cart-note svg {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+}

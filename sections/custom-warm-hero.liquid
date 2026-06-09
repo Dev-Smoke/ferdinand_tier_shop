@@ -1,0 +1,281 @@
+{% comment %}
+  Ferdinand the Staff e.V. — warmer Hero-Bereich für die Startseite.
+  Funktioniert mit oder ohne Hintergrundbild (defensive Logik).
+  Texte sind im Theme-Editor anpassbar.
+{% endcomment %}
+
+<div class="ft-hero color-{{ section.settings.color_scheme }} gradient ft-hero--{{ section.settings.height }}">
+  {%- if section.settings.image != blank -%}
+    <div class="ft-hero__media" style="--ft-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};">
+      {{
+        section.settings.image
+        | image_url: width: 3000
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '100vw',
+          widths: '600, 900, 1200, 1600, 2000, 3000',
+          class: 'ft-hero__image'
+      }}
+    </div>
+  {%- endif -%}
+
+  <div class="ft-hero__inner ft-hero--{{ section.settings.text_alignment }}">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="ft-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="ft-hero__heading">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="ft-hero__subheading">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.button_label_1 != blank or section.settings.button_label_2 != blank -%}
+      <div class="ft-hero__buttons">
+        {%- if section.settings.button_label_1 != blank -%}
+          <a
+            class="button button--primary ft-hero__button"
+            {% if section.settings.button_link_1 != blank %}href="{{ section.settings.button_link_1 }}"{% else %}href="#" role="link" aria-disabled="true"{% endif %}
+          >
+            {{- section.settings.button_label_1 | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}
+          <a
+            class="button button--secondary ft-hero__button"
+            {% if section.settings.button_link_2 != blank %}href="{{ section.settings.button_link_2 }}"{% else %}href="#" role="link" aria-disabled="true"{% endif %}
+          >
+            {{- section.settings.button_label_2 | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .ft-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .ft-hero--small {
+    min-height: 360px;
+  }
+  .ft-hero--medium {
+    min-height: 500px;
+  }
+  .ft-hero--large {
+    min-height: 640px;
+  }
+
+  .ft-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .ft-hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(63, 45, 35, calc(var(--ft-overlay) * 0.4)),
+      rgba(63, 45, 35, var(--ft-overlay))
+    );
+  }
+
+  .ft-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ft-hero__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+    padding: 4rem 2.5rem;
+  }
+
+  .ft-hero--left {
+    margin-inline: 0;
+    text-align: left;
+  }
+  .ft-hero--center {
+    text-align: center;
+  }
+
+  .ft-hero__eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .ft-hero__heading {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+  }
+
+  .ft-hero__subheading {
+    margin: 0 auto 2rem;
+    max-width: 56ch;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.6;
+  }
+
+  .ft-hero--left .ft-hero__subheading {
+    margin-inline: 0;
+  }
+
+  .ft-hero__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .ft-hero--center .ft-hero__buttons {
+    justify-content: center;
+  }
+
+  .ft-hero__button {
+    margin: 0;
+  }
+
+  /* Wenn ein Bild gesetzt ist, sorgt der Overlay für Lesbarkeit (heller Text). */
+  .ft-hero__media ~ .ft-hero__inner {
+    color: #fff;
+  }
+  .ft-hero__media ~ .ft-hero__inner .ft-hero__eyebrow {
+    opacity: 1;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ft-hero__inner {
+      padding: 3rem 1.5rem;
+    }
+    .ft-hero--small,
+    .ft-hero--medium,
+    .ft-hero--large {
+      min-height: 0;
+    }
+    .ft-hero__buttons {
+      flex-direction: column;
+    }
+    .ft-hero__button {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Warm Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hintergrundbild (optional)",
+      "info": "Wenn kein Bild gewählt ist, wird die Hintergrundfarbe des Farbschemas genutzt."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Bild-Abdunklung",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 35,
+      "info": "Sorgt für gute Lesbarkeit des Textes auf dem Bild."
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Höhe",
+      "options": [
+        { "value": "small", "label": "Klein" },
+        { "value": "medium", "label": "Mittel" },
+        { "value": "large", "label": "Groß" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Textausrichtung",
+      "options": [
+        { "value": "left", "label": "Links" },
+        { "value": "center", "label": "Zentriert" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Kleine Zeile darüber",
+      "default": "Ferdinand the Staff e.V."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Tierische Geschenke mit Herz"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Untertitel",
+      "default": "Mit jedem Einkauf unterstützt du Tiere und Herzensprojekte rund um Ferdinand the Staff e.V."
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "label": "Button 1 — Text",
+      "default": "Geschenke entdecken"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "Button 1 — Link"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Button 2 — Text",
+      "default": "Mehr über unser Projekt"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Button 2 — Link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema",
+      "default": "scheme-2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Warm Hero"
+    }
+  ]
+}
+{% endschema %}

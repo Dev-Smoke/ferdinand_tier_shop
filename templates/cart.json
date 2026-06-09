@@ -3,6 +3,7 @@
     "cart-items": {
       "type": "main-cart-items",
       "settings": {
+        "mission_note": "Danke, dass du mit deinem Einkauf hilfst.",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -29,7 +30,7 @@
     "featured-collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured collection",
+        "title": "Vielleicht auch noch etwas?",
         "heading_size": "h2",
         "collection": "all",
         "products_to_show": 4,

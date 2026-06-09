@@ -1,0 +1,166 @@
+# Ferdinand the Staff e.V. — Demo-Setup
+
+Warmer, ruhiger, übersichtlicher Tier-Geschenke-Shop auf Basis von **Dawn**
+(Shopify Online Store 2.0). Diese Demo zeigt Startseite, Collection, Produktseite,
+Warenkorb und eine Social-Landingpage. Es werden **keine kostenpflichtigen Apps**
+und **keine externen Scripts** benötigt.
+
+> **Wichtig:** Produkte, Bilder, Preise und Collections kommen aus dem Shopify
+> Admin – nichts ist im Theme hartkodiert. Wenn Metafields fehlen, bleibt die
+> Oberfläche trotzdem sauber.
+
+---
+
+## 1. Shop-Name & Logo (Header)
+
+Der Header zeigt automatisch den **Shop-Namen als Textlogo**, solange kein
+Bild-Logo hochgeladen ist.
+
+1. **Einstellungen → Shop-Details → Shopname**: `Ferdinand the Staff e.V.`
+2. Später echtes Logo unter **Theme-Editor → Header → Logo** hochladen – der
+   Text wird dann automatisch durch das Bild ersetzt. Kein Code nötig.
+
+---
+
+## 2. Empfohlene Demo-Produkte
+
+Lege **8–12 Produkte** an, mit jeweils mindestens **1 Bild**, Titel und Preis.
+Beispiele (Titel + Tierart):
+
+| Produkt                         | Tierart | Anlass        | Hinweis            |
+|---------------------------------|---------|---------------|--------------------|
+| Hunde-Schnüffelteppich          | Hund    | Alltag        | Geschenkidee       |
+| Personalisierte Hundemarke      | Hund    | Geburtstag    | Hilft Tieren       |
+| Katzen-Spielmaus 3er-Set        | Katze   | Alltag        |                    |
+| Katzen-Kuscheldecke             | Katze   | Weihnachten   | Geschenkidee       |
+| Pferde-Leckerli „Apfel & Möhre“ | Pferd   | Alltag        |                    |
+| Putzbox für den Stall           | Pferd   | Alltag        |                    |
+| Emaille-Tasse „Tierliebe“       | –       | Geschenk      | Geschenkidee       |
+| Stofftasche „Adoptiere mich“    | –       | Geschenk      | Hilft Tieren       |
+| Weihnachts-Adventskalender Hund | Hund    | Weihnachten   | Saison             |
+| Grußkarten-Set Tiere            | –       | Geschenk      | Geschenkidee       |
+
+Mindestens 1–2 Produkte auf **„nicht verfügbar“** setzen und 1–2 mit
+**Vergleichspreis** (Sale) anlegen, damit Badges in der Demo sichtbar werden.
+
+---
+
+## 3. Empfohlene Collections
+
+Erstelle diese Collections (am besten **automatisiert per Tag/Bedingung**) und
+hinterlege je ein hübsches **Collection-Bild** (für die Kategorie-Karten):
+
+| Collection-Handle      | Titel                  | Befüllen über            |
+|------------------------|------------------------|--------------------------|
+| `hund`                 | Hund                   | Tierart = Hund           |
+| `katze`                | Katze                  | Tierart = Katze          |
+| `pferd-hof`            | Pferd & Hof            | Tierart = Pferd          |
+| `geschenkideen`        | Geschenkideen          | Tag `geschenkidee`       |
+| `weihnachten-saison`   | Weihnachten & Saison   | Tag `weihnachten`        |
+| `social-lieblinge`     | Social-Lieblinge       | manuell ausgewählt       |
+
+**Verknüpfung im Theme-Editor** (nichts davon ist hartkodiert):
+
+- **Startseite → Kategorie-Karten**: pro Karte Bild + Link auf die Collection setzen.
+- **Startseite → Social Produkte**: Collection `social-lieblinge` auswählen.
+- **Hauptmenü** (Einstellungen → Navigation): Links auf die Collections legen,
+  damit die Navigation klar und einfach bleibt.
+
+---
+
+## 4. Produkt-Metafields (alle optional)
+
+Unter **Einstellungen → Benutzerdefinierte Daten → Produkte** anlegen.
+Namespace ist überall `custom`. Fehlt ein Feld, wird es einfach ausgeblendet.
+
+| Metafield (Namespace.Key)   | Typ                      | Wird angezeigt als                         |
+|-----------------------------|--------------------------|--------------------------------------------|
+| `custom.tierart`            | Einzeiliger Text         | Accordion „Für welches Tier?“ (Produktseite)|
+| `custom.anlass`             | Einzeiliger Text         | Accordion „Passender Anlass“               |
+| `custom.material`           | Einzeiliger Text         | Accordion „Material“                       |
+| `custom.pflegehinweis`      | Mehrzeiliger Text        | Accordion „Pflegehinweis“                  |
+| `custom.geschenkidee`       | Wahrheitswert (true/false)| Badge „Geschenkidee“ auf der Produktkarte  |
+| `custom.impact_hinweis`     | Mehrzeiliger Text        | Hervorgehobener Hinweis + Badge „Hilft Tieren“ |
+
+> Ohne `custom.impact_hinweis` zeigt die Produktseite trotzdem den Standardsatz
+> *„Mit deinem Kauf unterstützt du unsere Tiere und Projekte.“* (im Theme-Editor
+> der Section **„Produkt-Details & Impact“** änderbar).
+
+**Tipp für das Team:** Diese 6 Felder reichen völlig. Bewusst klein gehalten,
+damit das Einstellen von Produkten einfach und schnell bleibt.
+
+---
+
+## 5. Filter — Shopify „Search & Discovery“
+
+Die Collection-Seite nutzt **echte Shopify-Storefront-Filter**
+(`collection.filters`) – keine Fake-Filter. Aktivierung kostenlos über die App
+**Search & Discovery** (offizielle Shopify-App, gratis):
+
+1. App **Search & Discovery** installieren (kostenlos).
+2. **Filters** öffnen und folgende Filter aktivieren:
+   - **Verfügbarkeit** (Availability)
+   - **Preis** (Price)
+   - **Produkttyp** (Product type)
+   - Metafeld **`custom.tierart`** → Anzeige „Tierart“
+   - Metafeld **`custom.anlass`** → Anzeige „Anlass“
+   - Metafeld **`custom.material`** → Anzeige „Material“
+3. Reihenfolge der Filter sinnvoll sortieren (Tierart zuerst).
+
+> Damit Metafelder als Filter wählbar sind, müssen sie als „Für Filterung
+> verfügbar“ markiert sein (in der Metafeld-Definition aktivieren).
+
+Auf dem Desktop sind die Filter klar sichtbar, auf dem Smartphone öffnen sie sich
+als einfacher Drawer. Aktive Filter sind sichtbar und einzeln entfernbar; die
+Sortierung bleibt erhalten (alles bereits in Dawn enthalten und warm gestylt).
+
+---
+
+## 6. Social-Landingpage einrichten
+
+1. **Seiten → Seite hinzufügen**, Titel z. B. „Von Instagram gesehen?“.
+2. Rechts unter **Theme-Vorlage** die Vorlage **`page.social`** auswählen.
+3. Im **Theme-Editor** die Section „Social Produkte“ mit der Collection
+   `social-lieblinge` verbinden.
+4. Link zur Seite in den Social-Media-Profilen verwenden (z. B. Link in Bio).
+
+---
+
+## 7. Farben, Lesbarkeit & Barrierefreiheit
+
+Bereits im Theme voreingestellt (anpassbar unter **Theme-Editor →
+Theme-Einstellungen**):
+
+- Warme Creme-/Sand-Töne, dunkles Braun für Text, Terracotta & Salbei als Akzente.
+- Abgerundete Cards und Buttons, dezente Schatten.
+- Größere Schrift (110 %) und große Klickflächen für gute Bedienbarkeit –
+  auch für ältere Nutzer:innen.
+- Sichtbare Fokuszustände für Tastatur-Bedienung.
+
+Feinschliff der Farben über die 5 **Farbschemata** in den Theme-Einstellungen.
+
+---
+
+## 8. Nächste Schritte bis Go-Live (01.10.2026)
+
+- [ ] Shopname auf „Ferdinand the Staff e.V.“ setzen; später echtes Logo hochladen.
+- [ ] 8–12 echte Produkte mit guten Bildern, Preisen und Metafields anlegen.
+- [ ] Die 6 Collections anlegen, mit Bildern versehen und im Editor verknüpfen.
+- [ ] Hauptmenü/Navigation aufräumen (wenige, klare Punkte).
+- [ ] Search & Discovery installieren und die o. g. Filter aktivieren.
+- [ ] Hero-Bild, Impact-Bild und Kategorie-Bilder hochladen.
+- [ ] Seiten „Über uns / Projekt“ und „Social“ texten und verlinken.
+- [ ] Rechtliches: Impressum, Datenschutz, AGB, Widerruf, Versand & Zahlung.
+- [ ] Versandzonen, Steuern und Zahlungsarten in den Shopify-Einstellungen prüfen.
+- [ ] Testbestellung durchführen (Checkout bleibt der Shopify-Standard-Checkout).
+- [ ] Auf Smartphone, Tablet und Desktop gegenlesen (Lesbarkeit, große Buttons).
+- [ ] Kund:innen-Feedback einholen: „Ist alles klar und einfach zu finden?“
+
+---
+
+## Hinweis zu Qualität
+
+- `shopify theme check` läuft **ohne Fehler** durch (verbleibende Hinweise sind
+  Standard-Dawn-Warnungen in unveränderten Theme-Dateien).
+- Es wurden **keine** App-Abhängigkeiten, Tracking- oder Marketing-Scripts ergänzt.
+- Der Checkout und der Payment-Flow von Shopify bleiben unverändert.
