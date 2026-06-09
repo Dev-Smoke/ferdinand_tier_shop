@@ -6,9 +6,9 @@
         "height": "medium",
         "text_alignment": "center",
         "overlay_opacity": 35,
-        "eyebrow": "Willkommen!",
-        "heading": "Von Instagram gesehen?",
-        "subheading": "Schön, dass du da bist. Entdecke unsere Lieblingsprodukte – und hilf mit jedem Einkauf den Tieren.",
+        "eyebrow": "",
+        "heading": "Von Social Media gesehen?",
+        "subheading": "Hier findest du unsere Lieblingsstücke aus dem Shop – liebevoll ausgewählt für Tierfreund:innen, Geschenkjäger:innen und alle, die mit kleinen Dingen etwas Gutes tun möchten.",
         "button_label_1": "Geschenke entdecken",
         "button_link_1": "shopify://collections/all",
         "button_label_2": "",
@@ -26,8 +26,8 @@
     "social_products": {
       "type": "custom-social-products",
       "settings": {
-        "eyebrow": "Unsere Empfehlungen",
-        "heading": "Das zeigen wir gerade auf Social Media",
+        "eyebrow": "",
+        "heading": "Unsere Lieblingsstücke",
         "text": "Eine kleine, handverlesene Auswahl – in Ruhe zum Stöbern.",
         "collection": "social-lieblinge",
         "products_to_show": 8,

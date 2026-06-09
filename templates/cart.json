@@ -3,7 +3,7 @@
     "cart-items": {
       "type": "main-cart-items",
       "settings": {
-        "mission_note": "Danke, dass du mit deinem Einkauf hilfst.",
+        "mission_note": "Danke, dass du mithilfst. Mit deinem Einkauf unterstützt du unsere Tiere am Ferdinands-Hof und unsere Herzensprojekte – schön, dass du Teil davon bist.",
         "padding_top": 36,
         "padding_bottom": 36
       }

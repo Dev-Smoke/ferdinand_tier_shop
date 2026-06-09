@@ -87,7 +87,12 @@
         <span class="ft-benefits__impact-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg>
         </span>
-        <p class="ft-benefits__impact-text">{{ impact_text }}</p>
+        <span class="ft-benefits__impact-body">
+          {%- if section.settings.impact_heading != blank -%}
+            <span class="ft-benefits__impact-heading">{{ section.settings.impact_heading | escape }}</span>
+          {%- endif -%}
+          <span class="ft-benefits__impact-text">{{ impact_text }}</span>
+        </span>
       </aside>
     {%- endif -%}
   </div>
@@ -165,7 +170,17 @@
     height: 1.6rem;
   }
 
+  .ft-benefits__impact-body {
+    display: block;
+  }
+  .ft-benefits__impact-heading {
+    display: block;
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
   .ft-benefits__impact-text {
+    display: block;
     margin: 0;
     font-size: 1.05rem;
     line-height: 1.5;
@@ -238,6 +253,12 @@
       "id": "show_impact",
       "label": "Impact-Hinweis anzeigen",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "impact_heading",
+      "label": "Impact-Überschrift",
+      "default": "Dieses Geschenk hilft doppelt"
     },
     {
       "type": "text",

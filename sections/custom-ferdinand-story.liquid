@@ -1,0 +1,143 @@
+{% comment %}
+  Ferdinand the Staff e.V. — "Warum Ferdinand?" — warmer Erzähl-/Manifest-Block.
+  Bewusst eigene Layout-Familie (zentriert, intim, dunkles Panel), damit sich
+  die Section von den Split- und Grid-Sektionen abhebt. Optionales rundes Porträt.
+{% endcomment %}
+
+<div class="ft-story color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width ft-story__inner">
+    {%- if section.settings.image != blank -%}
+      <div class="ft-story__portrait">
+        {{
+          section.settings.image
+          | image_url: width: 360
+          | image_tag:
+            loading: 'lazy',
+            widths: '180, 240, 360',
+            sizes: '120px',
+            class: 'ft-story__portrait-img',
+            alt: section.settings.heading
+        }}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ft-story__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <span class="ft-story__rule" aria-hidden="true"></span>
+
+    {%- if section.settings.text != blank -%}
+      <div class="ft-story__text rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.signature != blank -%}
+      <p class="ft-story__signature">{{ section.settings.signature | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .ft-story {
+    padding-block: 4.5rem;
+  }
+
+  .ft-story__inner {
+    max-width: 680px;
+    text-align: center;
+  }
+
+  .ft-story__portrait {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 4px rgba(var(--color-foreground), 0.12);
+  }
+  .ft-story__portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ft-story__heading {
+    margin: 0 0 1.1rem;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.12;
+  }
+
+  .ft-story__rule {
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 0 auto 1.6rem;
+    border-radius: 3px;
+    background-color: var(--ft-sage, #6e7c4f);
+  }
+
+  .ft-story__text {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.7;
+  }
+  .ft-story__text p {
+    margin: 0 0 1rem;
+  }
+
+  .ft-story__signature {
+    margin: 1.75rem 0 0;
+    font-style: italic;
+    opacity: 0.85;
+    font-size: 1.05rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ft-story {
+      padding-block: 3.25rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Warum Ferdinand?",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Rundes Porträt (optional, z. B. Ferdinand)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Warum Ferdinand?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Unser Verein trägt den Namen eines ganz besonderen Hundes: Ferdinand. Er steht für Mut, Freundschaft und bedingungslose Liebe. Genau dieses Gefühl begleitet unsere Arbeit – und genau deshalb soll auch unser Shop warm, ehrlich und herzlich sein.</p>"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Signatur / kleiner Abschluss (optional)",
+      "default": "– Das Team von Ferdinand the Staff e.V."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Warum Ferdinand?"
+    }
+  ]
+}
+{% endschema %}

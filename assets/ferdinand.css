@@ -12,7 +12,7 @@
   --ft-brown: #3f2d23;
   --ft-terracotta: #a8512e;
   --ft-terracotta-soft: #e7b68c;
-  --ft-sage: #6e7c4f;
+  --ft-sage: #4f5a38;
   --ft-radius-lg: 22px;
   --ft-radius-md: 16px;
 }
@@ -31,12 +31,30 @@ body {
   line-height: 1.65;
 }
 
-/* Etwas mehr Luft zwischen Buchstaben in Überschriften wirkt ruhiger */
+/* Lora (Serif) als Headline-Schrift: ruhiges, leicht editoriales Schriftbild.
+   Serifen wollen KEIN negatives Tracking. */
 h1,
 h2,
+h3,
 .h1,
+.h2,
+.h3 {
+  letter-spacing: 0;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+h1,
+.h1,
+h2,
 .h2 {
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* Wärmere Links: weicher Unterstrich mit etwas Abstand */
+.rte a,
+a.link--text {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
 }
 
 /* ----------------------------------------------------------------------

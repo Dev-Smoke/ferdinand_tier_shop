@@ -126,6 +126,30 @@ Sortierung bleibt erhalten (alles bereits in Dawn enthalten und warm gestylt).
 
 ---
 
+## 6b. Persönliche Inhalts-Sektionen & echte Fotos
+
+Damit der Shop warm und ehrlich statt „mainstream" wirkt, gibt es neue Erzähl-Sektionen.
+Alle funktionieren auch **ohne** Bild (Platzhalter), sehen mit echten Fotos aber am besten aus:
+
+| Sektion (Theme-Editor) | Was ergänzen | Empfohlenes Bild |
+|---|---|---|
+| **Warm Hero** (Startseite oben) | optionales Hintergrundbild | warmes Hof-/Tierfoto, quer, ~2000px |
+| **Warum Ferdinand?** | rundes Porträt von Ferdinand | quadratisch, ~400px |
+| **Unsere Hofbewohner** | echte Namen + Fotos der Tiere | quadratisch, ~300px je Tier |
+| **Kategorie-Karten** | optional eigenes Bild je Karte | sonst automatisch erstes Produktbild der Collection |
+| **Impact Banner** | optionales Foto vom Hof | quer, ~1200px |
+
+> Die Demo-Texte (z. B. „Pony, liebt Möhren") sind Platzhalter mit Augenzwinkern –
+> bitte durch eure echten Tiere/Geschichten ersetzen.
+
+**Schrift:** Überschriften nutzen **Lora** (warm, gut lesbar), Fließtext **Assistant**.
+Beides ist über **Theme-Editor → Theme-Einstellungen → Typografie** austauschbar.
+
+**Sprache:** Deutsch ist die Standardsprache (Admin → Einstellungen → Sprachen).
+Alle sichtbaren Theme-Texte liegen deutsch vor; weitere Sprachen können später ergänzt werden.
+
+---
+
 ## 7. Farben, Lesbarkeit & Barrierefreiheit
 
 Bereits im Theme voreingestellt (anpassbar unter **Theme-Editor →

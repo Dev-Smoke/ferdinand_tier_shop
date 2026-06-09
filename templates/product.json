@@ -75,7 +75,7 @@
     "product_benefits": {
       "type": "custom-product-benefits",
       "settings": {
-        "intro": "<p>Ein liebevoll ausgewähltes Geschenk – für die Tiere, die wir alle ins Herz geschlossen haben.</p>",
+        "intro": "<p>Liebevoll ausgewählt – für deine Liebsten und für die Tiere, die wir alle ins Herz geschlossen haben.</p>",
         "label_material": "Material",
         "label_tierart": "Für welches Tier?",
         "label_anlass": "Passender Anlass",
@@ -83,7 +83,8 @@
         "label_shipping": "Versand",
         "shipping_text": "<p>Wir versenden sorgfältig verpackt aus Österreich. Die Lieferzeit beträgt in der Regel 2–4 Werktage.</p>",
         "show_impact": true,
-        "impact_default": "Mit deinem Kauf unterstützt du unsere Tiere und Projekte.",
+        "impact_heading": "Dieses Geschenk hilft doppelt",
+        "impact_default": "Mit diesem Produkt machst du dir oder einem Lieblingsmenschen eine Freude – und unterstützt gleichzeitig unsere Tiere und Projekte.",
         "color_scheme": "scheme-1"
       }
     },

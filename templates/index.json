@@ -4,14 +4,14 @@
       "type": "custom-warm-hero",
       "settings": {
         "height": "large",
-        "text_alignment": "center",
+        "text_alignment": "left",
         "overlay_opacity": 35,
-        "eyebrow": "Ferdinand the Staff e.V.",
+        "eyebrow": "",
         "heading": "Tierische Geschenke mit Herz",
-        "subheading": "Mit jedem Einkauf unterstützt du Tiere und Herzensprojekte rund um Ferdinand the Staff e.V.",
+        "subheading": "Liebevoll ausgewählte Geschenke für Tierfreund:innen. Mit jedem Einkauf unterstützt du unsere Tiere und Herzensprojekte.",
         "button_label_1": "Geschenke entdecken",
         "button_link_1": "shopify://collections/all",
-        "button_label_2": "Mehr über unser Projekt",
+        "button_label_2": "Mehr über unsere Mission",
         "button_link_2": "",
         "color_scheme": "scheme-2"
       }
@@ -28,7 +28,7 @@
       "block_order": ["cat_hund", "cat_katze", "cat_pferd", "cat_geschenk", "cat_saison"],
       "settings": {
         "heading": "Wonach suchst du?",
-        "subheading": "Such dir in Ruhe eine Kategorie aus.",
+        "subheading": "Für Hund, Katze, Pferd & alle, die gern schenken.",
         "columns": "5",
         "color_scheme": "scheme-1"
       }
@@ -53,16 +53,41 @@
         "padding_bottom": 36
       }
     },
+    "ferdinand_story": {
+      "type": "custom-ferdinand-story",
+      "settings": {
+        "heading": "Warum Ferdinand?",
+        "text": "<p>Unser Verein trägt den Namen eines ganz besonderen Hundes: Ferdinand. Er steht für Mut, Freundschaft und bedingungslose Liebe. Genau dieses Gefühl begleitet unsere Arbeit – und genau deshalb soll auch unser Shop warm, ehrlich und herzlich sein.</p>",
+        "signature": "– Das Team von Ferdinand the Staff e.V.",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "hofbewohner": {
+      "type": "custom-hofbewohner",
+      "blocks": {
+        "r1": { "type": "resident", "settings": { "name": "Schäfchen", "note": "Schaf mit Lieblingsplatz in der Sonne" } },
+        "r2": { "type": "resident", "settings": { "name": "Pauli", "note": "Pony, liebt Möhren" } },
+        "r3": { "type": "resident", "settings": { "name": "Henriette", "note": "Henne mit Meinung" } },
+        "r4": { "type": "resident", "settings": { "name": "Emma", "note": "Ente, immer als Erste am Teich" } },
+        "r5": { "type": "resident", "settings": { "name": "Pieps", "note": "Ziervogel, kleiner Sänger" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5"],
+      "settings": {
+        "heading": "Unsere Hofbewohner",
+        "text": "<p>Ob Schafe, Ponys, Hühner, Enten oder Ziervögel – viele unserer Tiere haben eine bewegende Geschichte hinter sich. Heute dürfen sie auf Ferdinands-Hof einfach sie selbst sein: sicher, umsorgt und geliebt.</p>",
+        "color_scheme": "scheme-1"
+      }
+    },
     "impact_banner": {
       "type": "custom-impact-banner",
       "settings": {
         "image_position": "left",
-        "eyebrow": "Dein Einkauf hilft",
-        "heading": "Schöne Geschenke, die wirklich etwas bewegen",
-        "text": "<p>Hinter Ferdinand the Staff e.V. stecken Menschen, die Tiere und Herzensprojekte unterstützen. Mit jedem Geschenk, das du hier kaufst, trägst du direkt dazu bei.</p>",
-        "button_label": "Mehr über unser Projekt",
+        "eyebrow": "",
+        "heading": "Dein Einkauf hilft",
+        "text": "<p>Bei Ferdinand the Staff e.V. geht es um mehr als schöne Produkte. Auf Ferdinands-Hof finden gerettete Tiere Schutz, Pflege und ein liebevolles Zuhause. Mit deinem Einkauf hilfst du mit, diese Arbeit zu unterstützen – Stück für Stück, Geschenk für Geschenk.</p>",
+        "button_label": "Mehr über unsere Mission",
         "button_link": "",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-5"
       }
     },
     "trust_icons": {
@@ -82,9 +107,9 @@
     "social_products": {
       "type": "custom-social-products",
       "settings": {
-        "eyebrow": "Von Social Media gesehen?",
-        "heading": "Unsere Lieblingsprodukte",
-        "text": "Entdecke die Produkte, die du auf Instagram & Co. gesehen hast.",
+        "eyebrow": "",
+        "heading": "Unsere Lieblingsstücke",
+        "text": "Liebevoll ausgewählt für Tierfreund:innen und alle, die mit kleinen Dingen etwas Gutes tun möchten.",
         "collection": "social-lieblinge",
         "products_to_show": 4,
         "columns_desktop": "4",
@@ -98,6 +123,8 @@
     "warm_hero",
     "category_cards",
     "featured_products",
+    "ferdinand_story",
+    "hofbewohner",
     "impact_banner",
     "trust_icons",
     "social_products"
