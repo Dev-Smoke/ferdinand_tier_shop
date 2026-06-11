@@ -138,6 +138,24 @@
                         </div>
                       {%- endif -%}
 
+                      {%- liquid
+                        assign ft_type = item.product.type
+                        assign ft_tier = item.product.metafields.custom.tierart
+                      -%}
+                      {%- if ft_type != blank or ft_tier != blank -%}
+                        <p class="ft-cart-item__meta product-option">
+                          {%- if ft_type != blank -%}{{ ft_type | escape }}{%- endif -%}
+                          {%- if ft_type != blank and ft_tier != blank %} · {% endif -%}
+                          {%- if ft_tier != blank -%}Für {{ ft_tier }}{%- endif -%}
+                        </p>
+                      {%- endif -%}
+                      {%- if item.product.metafields.custom.impact_hinweis != blank or item.product.metafields.custom.geschenkidee == true -%}
+                        <p class="ft-cart-item__impact">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg>
+                          <span>Hilft Ferdinands-Hof</span>
+                        </p>
+                      {%- endif -%}
+
                       {%- if item.product.has_only_default_variant == false
                         or item.properties.size != 0
                         or item.selling_plan_allocation != null

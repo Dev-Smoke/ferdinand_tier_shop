@@ -6,63 +6,63 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#FBF6EF",
+            "background": "#F1F0E8",
             "background_gradient": "",
-            "text": "#3F2D23",
-            "button": "#A8512E",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#A8512E",
-            "shadow": "#3F2D23"
+            "text": "#23291F",
+            "button": "#2E4633",
+            "button_label": "#F4F2EA",
+            "secondary_button_label": "#2E4633",
+            "shadow": "#23291F"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#F3E9DB",
+            "background": "#FBFAF4",
             "background_gradient": "",
-            "text": "#3F2D23",
-            "button": "#A8512E",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#3F2D23",
-            "shadow": "#3F2D23"
+            "text": "#23291F",
+            "button": "#2E4633",
+            "button_label": "#FBFAF4",
+            "secondary_button_label": "#2E4633",
+            "shadow": "#23291F"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#5A4636",
+            "background": "#2E4633",
             "background_gradient": "",
-            "text": "#FBF6EF",
-            "button": "#FBF6EF",
-            "button_label": "#5A4636",
-            "secondary_button_label": "#FBF6EF",
-            "shadow": "#2E2017"
+            "text": "#F1F0E8",
+            "button": "#F1F0E8",
+            "button_label": "#2E4633",
+            "secondary_button_label": "#F1F0E8",
+            "shadow": "#161D14"
           }
         },
         "scheme-4": {
           "settings": {
-            "background": "#3F2D23",
+            "background": "#23291F",
             "background_gradient": "",
-            "text": "#FBF6EF",
-            "button": "#E7B68C",
-            "button_label": "#3F2D23",
-            "secondary_button_label": "#FBF6EF",
-            "shadow": "#1F140D"
+            "text": "#F1F0E8",
+            "button": "#C8893C",
+            "button_label": "#23291F",
+            "secondary_button_label": "#F1F0E8",
+            "shadow": "#0E120C"
           }
         },
         "scheme-5": {
           "settings": {
-            "background": "#4F5A38",
+            "background": "#41614C",
             "background_gradient": "",
             "text": "#FFFFFF",
-            "button": "#FFFFFF",
-            "button_label": "#3E4630",
+            "button": "#F1F0E8",
+            "button_label": "#2E4633",
             "secondary_button_label": "#FFFFFF",
-            "shadow": "#23291A"
+            "shadow": "#1A2A1F"
           }
         }
       },
-      "type_header_font": "lora_n6",
+      "type_header_font": "catamaran_n8",
       "heading_scale": 110,
-      "type_body_font": "assistant_n4",
+      "type_body_font": "catamaran_n4",
       "body_scale": 110,
       "page_width": 1200,
       "spacing_sections": 12,
@@ -154,14 +154,16 @@
       "sale_badge_color_scheme": "scheme-5",
       "sold_out_badge_color_scheme": "scheme-3",
       "social_twitter_link": "",
-      "social_facebook_link": "",
+      "social_facebook_link": "https://www.ferdithestaff.at/",
       "social_pinterest_link": "",
-      "social_instagram_link": "",
-      "social_tiktok_link": "",
+      "social_instagram_link": "https://www.ferdithestaff.at/",
+      "social_tiktok_link": "https://www.ferdithestaff.at/",
       "social_tumblr_link": "",
       "social_snapchat_link": "",
       "social_youtube_link": "",
       "social_vimeo_link": "",
+      "animations_reveal_on_scroll": true,
+      "animations_hover_elements": "default",
       "predictive_search_enabled": true,
       "predictive_search_show_vendor": false,
       "predictive_search_show_price": true,

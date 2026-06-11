@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 8
+      }
+    },
+    "faq": {
+      "type": "custom-faq-accordion",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Wie lange dauert die Lieferung?",
+            "answer": "<p>Innerhalb Österreichs 1–7 Werktage, in die EU rund 1–2 Wochen. Wir versenden sorgfältig verpackt aus Österreich.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Was kostet der Versand?",
+            "answer": "<p>Österreich: 8 €. EU: 14 €. Den genauen Betrag siehst du vor dem Kauf an der Kasse. Mehr unter „Versand & Lieferung“.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Wohin liefert ihr?",
+            "answer": "<p>Aktuell nach Österreich und in die EU.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Wie unterstützt mein Einkauf die Tiere?",
+            "answer": "<p>Mit jedem Einkauf fließt ein Teil direkt in unsere Tierprojekte und an die Tiere am Ferdinands-Hof.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich etwas zurückgeben?",
+            "answer": "<p>Ja, du hast ein 14-tägiges Widerrufsrecht. Die Details findest du unter „Rückgabe & Widerruf“.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Wie kann ich bezahlen?",
+            "answer": "<p>Sicher an der Kasse – die verfügbaren Zahlungsarten werden dir dort angezeigt. Mehr unter „Zahlung“.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Wie erreiche ich euch?",
+            "answer": "<p>Am einfachsten über unser Kontaktformular. Wir melden uns in der Regel innerhalb von 1–2 Werktagen.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7"],
+      "settings": {
+        "heading": "",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": ["main", "faq"]
+}

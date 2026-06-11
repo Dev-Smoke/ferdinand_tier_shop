@@ -35,14 +35,24 @@ async function gql(query, variables = {}) {
   return j.data;
 }
 
-const COLORS = ['E8D8C3', 'D8C3A8', 'C9A87C', 'B98E6E', 'CDB892', 'E0C9A6', 'C2683F', '8C9A6B', 'D9B38C', 'BFA27E'];
+// Markentreue Platzhalter (grün-geführt + Bone, ein Amber-Akzent) statt Buntmix.
+const SWATCHES = [
+  { bg: '2E4633', fg: 'F1F0E8' },
+  { bg: '6D8D79', fg: '1B2A20' },
+  { bg: '41614C', fg: 'F1F0E8' },
+  { bg: 'F1F0E8', fg: '2E4633' },
+  { bg: '556C72', fg: 'F1F0E8' },
+  { bg: '3A5240', fg: 'F1F0E8' },
+  { bg: 'EDEFE6', fg: '2E4633' },
+  { bg: 'C8893C', fg: '23291F' },
+];
 function translit(s) {
   return s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss').replace(/[„“"]/g, '');
 }
 function imageUrl(title, i) {
-  const bg = COLORS[i % COLORS.length];
+  const s = SWATCHES[i % SWATCHES.length];
   const text = encodeURIComponent(translit(title));
-  return `https://placehold.co/900x900/${bg}/3F2D23/png?text=${text}`;
+  return `https://placehold.co/900x900/${s.bg}/${s.fg}/png?text=${text}`;
 }
 
 async function main() {

@@ -13,7 +13,7 @@
         "button_link_1": "shopify://collections/all",
         "button_label_2": "Mehr über unsere Mission",
         "button_link_2": "",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "category_cards": {
@@ -41,7 +41,7 @@
         "collection": "all",
         "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "show_view_all": true,
         "swipe_on_mobile": true,
         "image_ratio": "square",
@@ -101,6 +101,7 @@
       "block_order": ["t1", "t2", "t3", "t4"],
       "settings": {
         "heading": "",
+        "footnote": "<p>Teil von <a href=\"https://www.ferdithestaff.at/\" target=\"_blank\" rel=\"noopener\">Ferdinand the Staff e.V.</a> – dem Verein hinter Ferdinands-Hof.</p>",
         "color_scheme": "scheme-2"
       }
     },

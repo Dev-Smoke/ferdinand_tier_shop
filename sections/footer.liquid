@@ -156,6 +156,26 @@
                 {%- endcase -%}
               </div>
             {%- endfor -%}
+
+            {%- liquid
+              assign ft_show_social = false
+              if section.settings.show_social_column
+                if has_social_icons or section.settings.social_whatsapp_link != blank
+                  assign ft_show_social = true
+                endif
+              endif
+            -%}
+            {%- if ft_show_social -%}
+              <div
+                class="footer-block grid__item footer-block--social{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}data-cascade{% endif %}
+              >
+                {%- if section.settings.social_heading != blank -%}
+                  <h2 class="footer-block__heading">{{ section.settings.social_heading | escape }}</h2>
+                {%- endif -%}
+                {%- render 'ft-social-buttons', whatsapp: section.settings.social_whatsapp_link -%}
+              </div>
+            {%- endif -%}
           </div>
         {%- endif -%}
 
@@ -299,10 +319,16 @@
     </div>
     <div class="footer__content-bottom-wrapper page-width{% if section.settings.enable_country_selector == false and section.settings.enable_language_selector == false %} footer__content-bottom-wrapper--center{% endif %}">
       <div class="footer__copyright caption">
-        <small class="copyright__content"
-          >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
-        </small>
-        <small class="copyright__content">{{ powered_by_link }}</small>
+        {%- if section.settings.mission_text != blank -%}
+          <div class="ft-footer-mission rte">{{ section.settings.mission_text }}</div>
+        {%- endif -%}
+        {%- if section.settings.copyright_text != blank -%}
+          <small class="copyright__content ft-footer-copyright">{{ section.settings.copyright_text }}</small>
+        {%- else -%}
+          <small class="copyright__content"
+            >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
+          </small>
+        {%- endif -%}
         {%- if section.settings.show_policy -%}
           <ul class="policies list-unstyled">
             {%- for policy in shop.policies -%}
@@ -429,6 +455,38 @@
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Ferdinand: Folge uns & Mission"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_column",
+      "label": "Spalte „Folge uns“ anzeigen",
+      "default": true,
+      "info": "Social-URLs in den Theme-Einstellungen → Social Media pflegen. Leere URLs werden ausgeblendet."
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "label": "Überschrift Social-Spalte",
+      "default": "Folge uns"
+    },
+    {
+      "type": "url",
+      "id": "social_whatsapp_link",
+      "label": "WhatsApp-Link (optional)"
+    },
+    {
+      "type": "richtext",
+      "id": "mission_text",
+      "label": "Mission-Text (unter den Spalten)"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright-Zeile"
     },
     {
       "type": "header",

@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 20
+      }
+    },
+    "story": {
+      "type": "custom-ferdinand-story",
+      "settings": {
+        "heading": "Warum Ferdinand?",
+        "text": "<p>Unser Verein trägt den Namen eines ganz besonderen Hundes: Ferdinand. Er steht für Mut, Freundschaft und bedingungslose Liebe – genau dieses Gefühl begleitet unsere Arbeit, und genau deshalb soll auch unser Shop warm, ehrlich und herzlich sein.</p>",
+        "signature": "– Das Team von Ferdinand the Staff e.V.",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "hofbewohner": {
+      "type": "custom-hofbewohner",
+      "blocks": {
+        "r1": { "type": "resident", "settings": { "name": "Schäfchen", "note": "Schaf mit Lieblingsplatz in der Sonne" } },
+        "r2": { "type": "resident", "settings": { "name": "Pauli", "note": "Pony, liebt Möhren" } },
+        "r3": { "type": "resident", "settings": { "name": "Henriette", "note": "Henne mit Meinung" } },
+        "r4": { "type": "resident", "settings": { "name": "Emma", "note": "Ente, immer als Erste am Teich" } },
+        "r5": { "type": "resident", "settings": { "name": "Pieps", "note": "Ziervogel, kleiner Sänger" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5"],
+      "settings": {
+        "heading": "Unsere Hofbewohner",
+        "text": "<p>Ob Schafe, Ponys, Hühner, Enten oder Ziervögel – viele unserer Tiere haben eine bewegende Geschichte hinter sich. Heute dürfen sie auf Ferdinands-Hof einfach sie selbst sein: sicher, umsorgt und geliebt.</p>",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "verein": {
+      "type": "custom-impact-banner",
+      "settings": {
+        "image_position": "right",
+        "eyebrow": "",
+        "heading": "Lerne den Verein kennen",
+        "text": "<p>Ferdinand the Staff e.V. ist mehr als dieser Shop: Wir trainieren Hunde und Pferde (und ihre Menschen) und geben geretteten Tieren auf Ferdinands-Hof ein Zuhause. Die ganze Geschichte findest du auf unserer Vereinsseite.</p>",
+        "button_label": "Mehr über unseren Verein",
+        "button_link": "https://www.ferdithestaff.at/",
+        "color_scheme": "scheme-5"
+      }
+    },
+    "closing": {
+      "type": "rich-text",
+      "blocks": {
+        "h": { "type": "heading", "settings": { "heading": "Schenk mit Herz", "heading_size": "h2" } },
+        "t": { "type": "text", "settings": { "text": "<p>Stöbere durch unsere liebevoll ausgewählten Geschenke – jedes Stück hilft den Tieren am Ferdinands-Hof.</p>" } },
+        "b": { "type": "button", "settings": { "button_label": "Geschenke entdecken", "button_link": "shopify://collections/all", "button_style_secondary": false } }
+      },
+      "block_order": ["h", "t", "b"],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": ["main", "story", "hofbewohner", "verein", "closing"]
+}

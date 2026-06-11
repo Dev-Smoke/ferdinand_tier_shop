@@ -142,8 +142,9 @@ Alle funktionieren auch **ohne** Bild (Platzhalter), sehen mit echten Fotos aber
 > Die Demo-Texte (z. B. „Pony, liebt Möhren") sind Platzhalter mit Augenzwinkern –
 > bitte durch eure echten Tiere/Geschichten ersetzen.
 
-**Schrift:** Überschriften nutzen **Lora** (warm, gut lesbar), Fließtext **Assistant**.
-Beides ist über **Theme-Editor → Theme-Einstellungen → Typografie** austauschbar.
+**Schrift:** **Catamaran** (markentreu zur Vereinsseite ferdithestaff.at) – Headlines
+in Catamaran ExtraBold, Fließtext in Catamaran Regular. Über **Theme-Editor →
+Theme-Einstellungen → Typografie** austauschbar.
 
 **Sprache:** Deutsch ist die Standardsprache (Admin → Einstellungen → Sprachen).
 Alle sichtbaren Theme-Texte liegen deutsch vor; weitere Sprachen können später ergänzt werden.
@@ -155,30 +156,37 @@ Alle sichtbaren Theme-Texte liegen deutsch vor; weitere Sprachen können später
 Bereits im Theme voreingestellt (anpassbar unter **Theme-Editor →
 Theme-Einstellungen**):
 
-- Warme Creme-/Sand-Töne, dunkles Braun für Text, Terracotta & Salbei als Akzente.
-- Abgerundete Cards und Buttons, dezente Schatten.
-- Größere Schrift (110 %) und große Klickflächen für gute Bedienbarkeit –
-  auch für ältere Nutzer:innen.
-- Sichtbare Fokuszustände für Tastatur-Bedienung.
+- **Markentreue grüne Palette** (abgestimmt auf ferdithestaff.at): Bone `#F1F0E8`
+  als Papier, Waldgrün `#2E4633` (Buttons/dunkle Panels), Salbei `#6D8D79`/`#41614C`,
+  **Honig-Amber `#C8893C` als einziger warmer Akzent** (Badges, Hinweise, Linien).
+- Text in warmem Fast-Schwarz `#23291F`; alle Kombinationen ≥ WCAG AA geprüft.
+- Abgerundete Cards und Buttons, dezente Schatten, sanfte Fade-ups beim Scrollen
+  (respektiert „Bewegung reduzieren").
+- Größere Schrift (110 %) und große Klickflächen; sichtbare Fokuszustände.
 
-Feinschliff der Farben über die 5 **Farbschemata** in den Theme-Einstellungen.
+Feinschliff der Farben über die 5 **Farbschemata** in den Theme-Einstellungen
+(scheme-1 Bone, scheme-2 Karten, scheme-3 Waldgrün, scheme-5 Salbei-Akzent).
 
 ---
 
 ## 8. Nächste Schritte bis Go-Live (01.10.2026)
 
-- [ ] Shopname auf „Ferdinand the Staff e.V.“ setzen; später echtes Logo hochladen.
-- [ ] 8–12 echte Produkte mit guten Bildern, Preisen und Metafields anlegen.
-- [ ] Die 6 Collections anlegen, mit Bildern versehen und im Editor verknüpfen.
-- [ ] Hauptmenü/Navigation aufräumen (wenige, klare Punkte).
-- [ ] Search & Discovery installieren und die o. g. Filter aktivieren.
-- [ ] Hero-Bild, Impact-Bild und Kategorie-Bilder hochladen.
-- [ ] Seiten „Über uns / Projekt“ und „Social“ texten und verlinken.
-- [ ] Rechtliches: Impressum, Datenschutz, AGB, Widerruf, Versand & Zahlung.
-- [ ] Versandzonen, Steuern und Zahlungsarten in den Shopify-Einstellungen prüfen.
+**Bereits erledigt (in der Demo angelegt):**
+- [x] 10 Demo-Produkte + 6 Collections + Metafelder (via Admin API).
+- [x] Deutsche Navigation: Header-Menü (`main-menu`) + 3 Footer-Menüs.
+- [x] Info-/Rechts-Seiten angelegt (Kontakt, Versand, Zahlung, Rückgabe, FAQ, Mission, Über Ferdinand, Impressum, Datenschutz, AGB).
+- [x] Search & Discovery Filter aktiviert.
+- [x] Deutsch als Standardsprache; Ankündigungsleiste & Footer auf Deutsch.
+
+**Noch zu tun:**
+- [ ] **Rechtstexte einfügen:** Impressum, Datenschutz, AGB, Rückgabe/Widerruf sind aktuell **Platzhalter** – bitte von fachkundiger Stelle befüllen lassen (`/admin` → Seiten).
+- [ ] Versand-/Zahlungs-Seiten mit echten Infos füllen (Platzhalter vorhanden).
+- [ ] Shopname final prüfen; später echtes Logo hochladen (ersetzt Textlogo automatisch).
+- [ ] **Echte Fotos** hochladen: Hero, Ferdinand-Porträt, Hofbewohner, Collection-Bilder (Platzhalter sind bereit).
+- [ ] Social-URLs in **Theme-Einstellungen → Social Media** auf echte Profile setzen (aktuell Platzhalter), optional WhatsApp im Footer-Bereich.
+- [ ] Versandzonen, Steuern und Zahlungsarten in den Shopify-Einstellungen einrichten.
 - [ ] Testbestellung durchführen (Checkout bleibt der Shopify-Standard-Checkout).
 - [ ] Auf Smartphone, Tablet und Desktop gegenlesen (Lesbarkeit, große Buttons).
-- [ ] Kund:innen-Feedback einholen: „Ist alles klar und einfach zu finden?“
 
 ---
 

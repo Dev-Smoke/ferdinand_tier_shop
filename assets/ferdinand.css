@@ -6,13 +6,15 @@
 */
 
 :root {
-  /* Markenfarben als Hilfsvariablen (für eigene Sections) */
-  --ft-cream: #fbf6ef;
-  --ft-sand: #f3e9db;
-  --ft-brown: #3f2d23;
-  --ft-terracotta: #a8512e;
-  --ft-terracotta-soft: #e7b68c;
-  --ft-sage: #4f5a38;
+  /* Markenfarben (markentreu zu ferdithestaff.at): grün-geführt + ein warmer Akzent */
+  --ft-bone: #f1f0e8;
+  --ft-surface: #fbfaf4;
+  --ft-forest: #2e4633;
+  --ft-sage: #6d8d79;
+  --ft-sage-deep: #41614c;
+  --ft-amber: #c8893c; /* EINZIGER warmer Akzent, konsequent eingesetzt */
+  --ft-slate: #556c72;
+  --ft-ink: #23291f;
   --ft-radius-lg: 22px;
   --ft-radius-md: 16px;
 }
@@ -31,15 +33,15 @@ body {
   line-height: 1.65;
 }
 
-/* Lora (Serif) als Headline-Schrift: ruhiges, leicht editoriales Schriftbild.
-   Serifen wollen KEIN negatives Tracking. */
+/* Headlines: markentreue Sans (News Cycle / Catamaran). Leicht negatives Tracking
+   für ein satteres, selbstbewusstes Schriftbild. */
 h1,
 h2,
 h3,
 .h1,
 .h2,
 .h3 {
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   font-feature-settings: 'kern' 1, 'liga' 1;
 }
 
@@ -47,14 +49,15 @@ h1,
 .h1,
 h2,
 .h2 {
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
-/* Wärmere Links: weicher Unterstrich mit etwas Abstand */
+/* Wärmere Links: weicher Unterstrich in Amber */
 .rte a,
 a.link--text {
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--ft-amber);
 }
 
 /* ----------------------------------------------------------------------
@@ -62,11 +65,12 @@ a.link--text {
 ---------------------------------------------------------------------- */
 .button,
 .shopify-payment-button__button--unbranded {
-  min-height: 52px;
+  min-height: 54px;
   padding-block: 1rem;
   padding-inline: 2.2rem;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 
@@ -118,42 +122,225 @@ textarea:focus-visible,
 }
 
 /* ----------------------------------------------------------------------
-   Collection-Seite: klare, gut lesbare Filter mit großen Klickflächen
+   Collection: moderner Filter-Drawer, Checkboxen & Sortierung
 ---------------------------------------------------------------------- */
-.facets__summary,
-.facets__label,
-.facet-checkbox {
-  font-size: 1rem;
-}
 
-.facets__summary {
-  padding-block: 0.5rem;
-}
-
-/* Checkbox-Reihen größer & angenehmer zu treffen */
-.facet-checkbox {
-  padding-block: 0.45rem;
-  line-height: 1.4;
-}
-
-.facet-checkbox > input[type='checkbox'] {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/* Aktive Filter sichtbar hervorheben */
-.active-facets__button-inner {
-  font-size: 0.95rem;
-}
-
-.active-facets .active-facets__button--light {
+/* "Filter & sortieren"-Button (öffnet den Drawer) als klare Pill */
+.mobile-facets__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 50px;
+  padding: 0.55rem 1.5rem;
+  border: 2px solid var(--ft-forest);
   border-radius: 999px;
+  background-color: rgb(var(--color-background));
+  color: var(--ft-forest);
+  font-weight: 600;
+  font-size: 1.08rem;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.mobile-facets__open:hover,
+.mobile-facets__open:focus-visible {
+  background-color: var(--ft-forest);
+  color: #fff;
+}
+/* Auf Hover Text + Icon zwingend weiß (sonst dunkel auf grün = unsichtbar) */
+.mobile-facets__open:hover *,
+.mobile-facets__open:focus-visible * {
+  color: #fff;
+  fill: currentColor;
+}
+.mobile-facets__open-label {
+  font-size: 1.08rem;
 }
 
-/* Sortier-Dropdown gut greifbar */
-.facets__form select,
-.facet-filters__field select {
-  min-height: 48px;
+/* Filterzeilen/-überschriften dürfen sich beim Hover NICHT vollflächig füllen
+   (nur die Checkbox-Box reagiert). Text bleibt immer lesbar. */
+.facets__label:hover,
+.mobile-facets__label:hover,
+.mobile-facets__summary:hover,
+.facets__summary:hover,
+.mobile-facets__item:hover,
+.facets__item:hover {
+  background-color: transparent;
+  color: inherit;
+}
+
+/* Filter-Zeilen / Labels gut lesbar */
+.facets__label,
+.mobile-facets__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.25rem;
+  font-size: 1.06rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.mobile-facets__summary span,
+.facets__summary {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Dawns dünne Standard-Checkbox-Grafik ausblenden, eigene moderne Box zeichnen */
+.facets__label > svg,
+.facets__label .svg-wrapper,
+.mobile-facets__label > svg,
+.mobile-facets__label .svg-wrapper {
+  display: none !important;
+}
+.facets__label input[type='checkbox'],
+.mobile-facets__label input[type='checkbox'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.facets__label:has(input[type='checkbox'])::before,
+.mobile-facets__label:has(input[type='checkbox'])::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 7px;
+  border: 2px solid rgba(var(--color-foreground), 0.45);
+  background-color: rgb(var(--color-background));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1rem;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.facets__label:hover::before,
+.mobile-facets__label:hover::before {
+  border-color: var(--ft-forest);
+}
+.facets__label:has(input:checked)::before,
+.mobile-facets__label:has(input:checked)::before {
+  background-color: var(--ft-forest);
+  border-color: var(--ft-forest);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 6'/%3E%3C/svg%3E");
+}
+
+/* aktive Filter als warme Pills */
+.active-facets__button--light {
+  border-radius: 999px;
+  border: 1.5px solid rgba(var(--color-foreground), 0.2);
+  background-color: rgb(var(--color-background));
+  font-size: 0.98rem;
+}
+.active-facets__button--light:hover {
+  border-color: var(--ft-forest);
+}
+
+/* Sortier-Dropdown — Fallback-Pill (falls JS deaktiviert) */
+.facet-filters__sort,
+.mobile-facets__sort .select__select {
+  min-height: 50px;
+  border-radius: 999px;
+  border: 2px solid rgba(var(--color-foreground), 0.25);
+  background-color: rgb(var(--color-background));
+  padding: 0.5rem 2.8rem 0.5rem 1.3rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* Eigenes, themetreues Sortier-Dropdown (ersetzt das native <select>) */
+.ft-sort__native {
+  display: none !important;
+}
+.select:has(.ft-sort) > .svg-wrapper {
+  display: none;
+}
+.select:has(.ft-sort) {
+  border: 0 !important;
+  background: transparent !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+.ft-sort {
+  position: relative;
+  display: inline-block;
+}
+.ft-sort__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0.5rem 1.3rem;
+  border: 2px solid rgba(var(--color-foreground), 0.28);
+  border-radius: 999px;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+.ft-sort__button:hover,
+.ft-sort__button[aria-expanded='true'] {
+  border-color: var(--ft-forest);
+}
+.ft-sort__caret svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform 0.15s ease;
+}
+.ft-sort__button[aria-expanded='true'] .ft-sort__caret svg {
+  transform: rotate(180deg);
+}
+.ft-sort__list {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 0.45rem);
+  inset-inline-start: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: 88vw;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  background-color: rgb(var(--color-background));
+  border: 1px solid rgba(var(--color-foreground), 0.14);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(35, 41, 31, 0.2);
+}
+.ft-sort--up .ft-sort__list {
+  top: auto;
+  bottom: calc(100% + 0.45rem);
+}
+.ft-sort__option {
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ft-sort__option:hover,
+.ft-sort__option:focus-visible {
+  background-color: rgba(var(--color-foreground), 0.08);
+  outline: none;
+}
+.ft-sort__option[aria-selected='true'] {
+  background-color: var(--ft-forest);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* "Sortieren nach:"-Label visuell ausblenden — das Wort steckt jetzt im Button
+   ("Sortieren: …"). Für Screenreader bleibt es erhalten. */
+.facet-filters.sorting .facet-filters__label,
+.mobile-facets__sort > label {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ----------------------------------------------------------------------
@@ -182,18 +369,20 @@ textarea:focus-visible,
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.3rem 0.7rem;
+  padding: 0.3rem 0.72rem;
   border-radius: 999px;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
-  color: #fff;
-  background-color: var(--ft-terracotta);
-  box-shadow: 0 2px 6px rgba(63, 45, 35, 0.18);
+  color: var(--ft-ink);
+  background-color: var(--ft-amber);
+  box-shadow: 0 2px 6px rgba(35, 41, 31, 0.2);
 }
 
+/* "Hilft Tieren" = grün + weiß (markentreu, hoher Kontrast) */
 .ft-badge--sage {
-  background-color: var(--ft-sage);
+  color: #fff;
+  background-color: var(--ft-sage-deep);
 }
 
 /* ----------------------------------------------------------------------
@@ -206,14 +395,203 @@ textarea:focus-visible,
   margin-block-end: 1.5rem;
   padding: 1rem 1.25rem;
   border-radius: var(--ft-radius-md);
-  background-color: var(--ft-sand);
-  color: var(--ft-brown);
+  background-color: var(--ft-surface);
+  color: var(--ft-ink);
   font-size: 1.02rem;
   line-height: 1.5;
+  border-inline-start: 4px solid var(--ft-amber);
 }
 
 .ft-cart-note svg {
   flex: 0 0 auto;
   width: 1.5rem;
   height: 1.5rem;
+  color: var(--ft-amber);
+}
+
+/* Warenkorb-Zeilen: sinnvolle Produktinfo statt Leere */
+.ft-cart-item__meta {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+.ft-cart-item__impact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ft-sage-deep);
+}
+.ft-cart-item__impact svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--ft-amber);
+}
+
+/* ----------------------------------------------------------------------
+   Info-/Inhaltsseiten (main-page): warmer, editorialer Einstieg
+---------------------------------------------------------------------- */
+.main-page-title {
+  text-align: center;
+  margin-bottom: 0;
+}
+.main-page-title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 1.1rem auto 1.7rem;
+  border-radius: 4px;
+  background-color: var(--ft-amber);
+}
+.main-page-title + .rte {
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+.main-page-title + .rte > p:first-child {
+  font-size: 1.28rem;
+  line-height: 1.6;
+  color: rgb(var(--color-foreground));
+}
+.rte h2 {
+  margin-top: 2rem;
+}
+
+/* Warme Tabellen in Inhaltsseiten (z. B. Versandkosten) */
+.rte table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.05rem;
+  overflow: hidden;
+  border-radius: var(--ft-radius-md, 16px);
+}
+.rte table th,
+.rte table td {
+  padding: 0.85rem 1.1rem;
+  text-align: start;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.14);
+}
+.rte table thead th {
+  background-color: var(--ft-forest);
+  color: #fff;
+  font-weight: 700;
+  border-bottom: 0;
+}
+.rte table tbody tr:nth-child(even) td {
+  background-color: rgba(var(--color-foreground), 0.04);
+}
+
+/* ----------------------------------------------------------------------
+   Kontakt-Formular als warme Karte
+---------------------------------------------------------------------- */
+.contact form {
+  margin-top: 0.5rem;
+  padding: 1.75rem;
+  border-radius: var(--ft-radius-lg, 22px);
+  background-color: var(--ft-surface);
+  box-shadow: 0 10px 28px rgba(35, 41, 31, 0.09);
+}
+@media screen and (min-width: 750px) {
+  .contact form {
+    padding: 2.5rem;
+  }
+}
+.contact .field {
+  margin-bottom: 1.1rem;
+}
+.contact .text-area,
+.contact textarea.field__input {
+  min-height: 160px;
+}
+.contact form .button {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* ----------------------------------------------------------------------
+   Footer: übersichtlich, warm — Spalten, Social-Buttons, Mission, Copyright
+---------------------------------------------------------------------- */
+.footer-block__heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+.footer-block--menu .footer-block__details-content li {
+  margin-bottom: 0.4rem;
+}
+.footer-block--menu a {
+  font-size: 1rem;
+}
+
+/* Folge-uns-Spalte mit runden Icon-Buttons */
+.ft-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ft-footer-social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(var(--color-foreground), 0.08);
+  color: rgb(var(--color-foreground));
+  transition: background-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+}
+.ft-footer-social__link:hover,
+.ft-footer-social__link:focus-visible {
+  transform: translateY(-2px);
+  color: #fff;
+}
+.ft-footer-social__link--facebook:hover,
+.ft-footer-social__link--facebook:focus-visible {
+  background-color: #1877f2;
+}
+.ft-footer-social__link--instagram:hover,
+.ft-footer-social__link--instagram:focus-visible {
+  background-color: #dc2743;
+  background-image: linear-gradient(45deg, #f09433, #e6683c 28%, #dc2743 58%, #bc1888);
+}
+.ft-footer-social__link--tiktok:hover,
+.ft-footer-social__link--tiktok:focus-visible {
+  background-color: #fe2c55;
+}
+.ft-footer-social__link--youtube:hover,
+.ft-footer-social__link--youtube:focus-visible {
+  background-color: #ff0000;
+}
+.ft-footer-social__link--whatsapp:hover,
+.ft-footer-social__link--whatsapp:focus-visible {
+  background-color: #25d366;
+}
+.ft-footer-social__link svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+/* Unten (unter der einen, originalen Trennlinie): Mission prominent, © klein */
+.footer__copyright {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+.footer__copyright .ft-footer-mission {
+  max-width: 72ch;
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+.ft-footer-copyright {
+  font-size: 0.9rem;
+  opacity: 0.78;
 }

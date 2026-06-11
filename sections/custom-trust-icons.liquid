@@ -33,6 +33,9 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- if section.settings.footnote != blank -%}
+      <div class="ft-trust__footnote rte">{{ section.settings.footnote }}</div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -92,6 +95,18 @@
     line-height: 1.4;
     max-width: 22ch;
   }
+
+  .ft-trust__footnote {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.98rem;
+    opacity: 0.85;
+  }
+  .ft-trust__footnote a {
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 0.18em;
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -106,6 +121,11 @@
       "id": "heading",
       "label": "Überschrift (optional)",
       "info": "Leer lassen, um die Überschrift auszublenden."
+    },
+    {
+      "type": "richtext",
+      "id": "footnote",
+      "label": "Fußnote (z. B. Vereins-Hinweis mit Link)"
     },
     {
       "type": "color_scheme",
